@@ -1,8 +1,10 @@
 # Overview
 
-MedStick provides the content management portion of a multi-application process which ultimately delivers continuing medical training information to people in low-resource locations. There are three applications involved in this process.
+The CMES project consists of a multi-application process which delivers continuing medical training information to people in low-resource locations. The MedStick project will deliver a new, fully tested application which will replace the existing CMES Admin Panel, which is the content management portion of the system. Delivery of the application will include migration of all data from the previous CMES Admin Panel  with no disruption to the functioning of downstream applications.
 
-We are still in the process of working out requirements for some of the interactions between the applications. What is written here may change.
+There are three applications involved in this process.
+
+(We are still in the process of working out requirements for some of the interactions between the applications. What is written here may change.)
 
 ## MedStick (formerly CMES Admin Panel)
 
@@ -20,15 +22,13 @@ At this point in the process, the MedStick team thinks it is possible we may del
 ## CMES Pi
 [The CMES Pi application](https://github.com/techieswithoutborders/cmes_pi_builder), running on a Raspberry Pi or a similar device, downloads that information and presents an interface which allows local health providers to find and view the topics and their related training materials.
 
-# Requirements
-The MedStick project will deliver a new, fully tested application which will replace the existing CMES Admin Panel. Delivery of the application will include migration of all data from the previous application with no disruption to the functioning of downstream applications.
-## Core Rails App Decisions
+# Core Rails App Decisions
 * Most recent version of Rails
 * Use defaults unless there’s a good reason to differ, including asset setup, rails views, Hotwire, etc.
 * Install DartSass (the “CSS” option when creating the app; do not use the Boostrap option, which would install Yarn)
 * We are using bootstrap but installing it separately
 
-## Data Architecture
+# Data Architecture
 See the FigJam for our ERD, including field details where appropriate (to be provided soon).
 
 Changes in architecture internal to the application may be masked by interfaces with existing downstream applications; a core goal is for us to build this app well while minimizing changes to the downstream apps. Ideally we will not require _any_ changes to those apps.
@@ -61,3 +61,13 @@ Changes from existing application:
 * Multiple changes to key created field
 
 The two fields storing the creation month and year will be a single date field (Name TBD).  (need to confirm) Created_months in the existing app are mapped in English and Spanish and stored as strings, so we will need to check on the reason for this to make sure they do not meet a need we do not understand.
+
+## Training Resource
+
+## Provider
+
+## Language
+
+## Tagging
+
+## Users and Sessions
