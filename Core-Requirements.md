@@ -39,3 +39,25 @@ Key changes from existing CMES architecture:
 * Regions are an enumerable; topics can have many regions
 * Languages are a model
 * States are enumerables
+
+## Topic
+Topics are the content heart of the app. Along with their related file uploads, they represent the training materials that are uploaded by providers and delivered to users.
+* Belongs to Language
+* Belongs to Provider
+* Has many taggings (dependent on specifics of tagging solution TBD)
+* Has many Training Resources
+
+Topics may be archived (see notes on schema). Archival will take the place of deletion in the UI. Actual deletion will only be available to admins and the UI for admins will clearly distinguish between archival and deletion.
+
+Admins have access to all topics. (this is not settled; admins may end up limited to managing providers, users, and their association)
+
+Other users can do everything except delete (they can archive) topics related to their provider.
+
+Changes from existing application:
+* Topic volume and issue are no longer needed. Users do not need this or have awareness of it.
+* Topic Counter also appears to be defunct (need to confirm).
+* Category ID also appears to be defunct (need to confirm).
+* Authors are defunct
+* Multiple changes to key created field
+
+The two fields storing the creation month and year will be a single date field (Name TBD).  (need to confirm) Created_months in the existing app are mapped in English and Spanish and stored as strings, so we will need to check on the reason for this to make sure they do not meet a need we do not understand.
