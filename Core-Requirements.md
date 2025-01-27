@@ -47,6 +47,10 @@ Topics are the content heart of the app. Along with their related file uploads, 
 * Has many taggings (dependent on specifics of tagging solution TBD)
 * Has many Training Resources
 
+_Table diagram, including fieldnames from import:_
+
+![Screenshot 2025-01-26 at 8 40 34 PM](https://github.com/user-attachments/assets/aa8eefb1-90dd-44e7-8efd-1ccd5dd03744)
+
 Topics may be archived (see notes on schema). Archival will take the place of deletion in the UI. Actual deletion will only be available to admins and the UI for admins will clearly distinguish between archival and deletion.
 
 Admins have access to all topics. (this is not settled; admins may end up limited to managing providers, users, and their association)
@@ -63,6 +67,29 @@ Changes from existing application:
 The two fields storing the creation month and year will be a single date field (Name TBD).  (need to confirm) Created_months in the existing app are mapped in English and Spanish and stored as strings, so we will need to check on the reason for this to make sure they do not meet a need we do not understand.
 
 ## Training Resource
+
+The current schema for files has only two non-utility functions: connecting a file to a topic and storing the filename. Both of those can be handled via has_many_attached, though special attention would have to be paid to the file names. However, to allow for future flexibility we are going to build this out as a model owned by a topic and using has_one_attached to store each file.
+
+* Belongs to a topic
+* Has one attached [term tbd; the uploaded file]
+
+_Table diagram:_
+
+![image](https://github.com/user-attachments/assets/97be5958-07c9-4b4b-a9e6-8a79cf0151c5)
+
+In the process, we propose two new features:
+* individual training resources can be archived. (**need to confirm**)
+* An optional filename may be entered which will override the file’s actual name in xml (**if necessary once we have determined those requirements**)
+
+If we are using the existing app’s storage structure, we must validate that filenames are unique within the topic language. They currently look for filenames in one of the two language directories. Implicitly, filenames must be unique in context. This is a scalability issue and, if it cannot be changed, it must be enforced: there can be no filenames that are not unique to the folder(s) in which they may be saved. (**confirm during requirements for system integrations**)
+
+Size limits on files are TBD.
+
+Should support standard content types and prohibit dangerous content types:
+* Standard image types: GIF, PNG, JPG, JPEG, SVG (WEBP and AVIF?)
+* Video: MP4
+* PPT? Others? Specifically no to Word files. (need to confirm)
+
 
 ## Provider
 
